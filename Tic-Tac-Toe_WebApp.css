@@ -1,0 +1,253 @@
+/* --- UI/UX Improvements --- */
+body {
+    background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+.navbar {
+    background: #6366f1;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 8px #0001;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: #fff;
+    letter-spacing: 2px;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+}
+.nav-links a:hover::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background: #fff;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    border-radius: 2px;
+}
+.page {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+.page.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+.page-container {
+    max-width: 480px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 24px #6366f133;
+    padding: 2rem 1.5rem;
+}
+.welcome-title, .rules-title, .scoreboard-title, .thank-you-title {
+    color: #6366f1;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+.btn, .btn-secondary {
+    background: #6366f1;
+    color: #fff;
+    border: none;
+    border-radius: 0.7rem;
+    padding: 0.7rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0.5rem 0.3rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 2px 8px #6366f122;
+}
+.btn:hover, .btn-secondary:hover, .token-btn:hover, .difficulty-btn:hover {
+    background: #4f46e5;
+    transform: translateY(-2px) scale(1.04);
+}
+.btn-secondary {
+    background: #a5b4fc;
+    color: #3730a3;
+}
+.btn-secondary.selected, .token-btn.selected, .difficulty-btn.selected {
+    background: #6366f1 !important;
+    color: #fff !important;
+    border: 2px solid #3730a3;
+}
+.token-selection, .game-mode-selection, .difficulty-selection {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin: 1rem 0;
+}
+.token-btn, .difficulty-btn {
+    background: #e0e7ff;
+    border: 2px solid #6366f1;
+    border-radius: 50%;
+    width: 3.2rem;
+    height: 3.2rem;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: background 0.2s, border 0.2s;
+}
+.token-btn.selected, .difficulty-btn.selected {
+    background: #6366f1;
+    color: #fff;
+    border: 2px solid #3730a3;
+}
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 2rem auto 1rem auto;
+}
+.cell {
+    background: #f1f5f9;
+    border-radius: 1rem;
+    font-size: 2.5rem;
+    color: #6366f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #6366f122;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    user-select: none;
+    position: relative;
+}
+.cell:hover {
+    background: #e0e7ff;
+    color: #3730a3;
+    box-shadow: 0 4px 16px #6366f144;
+}
+.cell.win {
+    background: #bbf7d0 !important;
+    color: #16a34a !important;
+    animation: winPulse 0.7s infinite alternate;
+}
+@keyframes winPulse {
+    from { box-shadow: 0 0 0 0 #16a34a44;}
+    to { box-shadow: 0 0 16px 8px #16a34a33;}
+}
+.game-info {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.current-player {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #6366f1;
+}
+.loading {
+    display: none;
+    color: #a21caf;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1;}
+    50% { opacity: 0.4;}
+}
+.score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+.score-card {
+    background: #f1f5f9;
+    border-radius: 1rem;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 8px #6366f122;
+}
+.score-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #6366f1;
+}
+.match-history {
+    margin-top: 1.5rem;
+}
+.history-item {
+    background: #e0e7ff;
+    border-radius: 0.7rem;
+    padding: 0.5rem 1rem;
+    margin: 0.3rem 0;
+    font-size: 1rem;
+    color: #3730a3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background: #0006;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s;
+}
+.modal-content {
+    background: #fff;
+    border-radius: 1.2rem;
+    padding: 2rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 8px 32px #6366f155;
+    position: relative;
+    min-width: 300px;
+}
+.modal-title {
+    color: #6366f1;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.modal-message {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+.modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+/* Confetti */
+.confetti {
+    position: absolute;
+    left: 0; top: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+/* Responsive */
+@media (max-width: 600px) {
+    .page-container { padding: 1rem 0.3rem;}
+    .game-board { grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(3, 60px);}
+    .cell { font-size: 1.6rem;}
+}
